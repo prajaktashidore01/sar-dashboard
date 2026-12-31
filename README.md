@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # 🚚 SAR Weekly Review
 
@@ -120,6 +120,24 @@ Also open: customers appear under several salespeople, although the brief says e
 ## Checks
 - Revenue, GP and job count were recalculated separately in pandas and matched.
 - The production build passes.
+
+## Evidence for each requirement
+| Requirement | How to check it | Code |
+|---|---|---|
+| Correct headline numbers | Data quality > Check the numbers; `npm test` | `lib/analytics.js` |
+| Cleaning rules | Data quality page | `lib/clean.js` |
+| Exceptions | Dashboard > Jobs that need attention | `lib/analytics.js` |
+| Private enquiries | Sign in with two accounts | `supabase/schema.sql` |
+| REST API | `/api/summary?zone=West`; a mistyped zone returns 400 | `app/api/summary/route.js` |
+| Health | `/api/health` | `app/api/health/route.js` |
+
+## Tests and CI
+`npm test` runs 10 tests covering the totals, cleaning rules, CSV export and API. GitHub Actions runs the tests and the build on every push.
+
+## Data risks to know
+- 45 booking dates can be read as day/month or month/day. Totals are unaffected, but for the 41 non-cancelled jobs, monthly revenue allocation may change by up to about ₹94.45 lakh.
+- All 80 customers appear under several salespeople, so salesperson rankings show who is named on a job, not who owns the account.
+- Exchange rates are fixed assumptions. Production should use invoice-date rates and store both the original and INR amounts for audit.
 
 ## Run locally
 ```bash

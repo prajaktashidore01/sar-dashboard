@@ -23,3 +23,9 @@ I then ran the app with a real Supabase project, tested two accounts and ran the
 
 ## Mistake found in review
 The AI's first cleaning rules silently chose a reading for dates that could be day/month or month/day. An AI-style evaluator review raised it; the dates are now flagged.
+
+## Key prompts
+1. "study it carefully then do this assignment for me in one go efficiently." (brief and dataset)
+2. "make it best and give everything in one go. use techstacks sar logistics prefer..."
+3. "check & make necessary changes." (with an evaluator-style review)
+4. "study this project carefully first... implement in ours to strengthen our project." (my earlier Twiggy Genie project: tests, CI and rules in code)

@@ -1,7 +1,7 @@
 'use client';
 import {useState} from 'react';
 import Table from './table.jsx';
-import {FILTERS,value,apply,stats,group,KINDS,inr,num} from '../lib/analytics.js';
+import {FILTERS,value,apply,stats,group,KINDS,inr,num,toCSV} from '../lib/analytics.js';
 import {ASOF,RATES} from '../lib/clean.js';
 export default function Dashboard({rows}){
  const [f,setF]=useState({}),[ex,setEx]=useState('all'),[sort,setSort]=useState('rev');
@@ -11,7 +11,7 @@ export default function Dashboard({rows}){
  const worst=k=>group(a,k).filter(g=>g.gpPct!=null).sort((x,y)=>x.gpPct-y.gpPct)[0];
  const z=worst('zone'),b=worst('branch');
  const compare=(key,title)=><><h2>{title}</h2><Table head={['Name','Revenue','Gross profit','GP %','vs overall','Jobs','Days to pay']} rows={group(a,key).sort((x,y)=>y[sort]-x[sort]).map(g=>{const d=g.gpPct-s.gpPct;return [g.name,inr(g.rev),inr(g.gp),num(g.gpPct,'%'),<span className={d<0?'bad':''}>{d>=0?'+':''}{num(d,' pts')}</span>,g.jobs,num(g.payDays)]})}/></>;
- const csv=()=>{const text=['job_no,problem,branch,salesperson,customer,revenue_inr,gp_inr',...flagged.map(({r,why})=>[r.job_no,why.map(k=>KINDS[k][0].replace(',','')).join('; '),r.branch,r.salesperson,r.customer,Math.round(r.rev),Math.round(r.gp)].join(','))].join('\n');
+ const csv=()=>{const text='\uFEFF'+toCSV([['job_no','problem','branch','salesperson','customer','revenue_inr','gp_inr'],...flagged.map(({r,why})=>[r.job_no,why.map(k=>KINDS[k][0]).join('; '),r.branch,r.salesperson,r.customer,Math.round(r.rev),Math.round(r.gp)])]);
   const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));l.download='exceptions.csv';l.click()};
  return <>
  <div className="row">{FILTERS.map(k=><label key={k}>{k[0].toUpperCase()+k.slice(1)}<select value={f[k]||''} onChange={e=>setF({...f,[k]:e.target.value})}><option value="">All</option>{[...new Set(rows.map(r=>value(r,k)))].sort().map(v=><option key={v}>{v}</option>)}</select></label>)}<button onClick={()=>{setF({});setEx('all')}}>Clear filters</button></div>
