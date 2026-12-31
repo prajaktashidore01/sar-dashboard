@@ -1,164 +1,169 @@
-﻿<div align="center">
+<div align="center">
 
 # 🚚 SAR Weekly Review
 
-**Sales and operations numbers a zonal head can trust, plus an enquiry tracker for the sales team**
+**Numbers a zonal head can trust in two minutes, and an enquiry tracker the sales team can act on**
 
-[**Live demo**](https://sar-dashboard-ochre.vercel.app) · [Data quality report](https://sar-dashboard-ochre.vercel.app/quality) · [Architecture](#architecture) · [Set up locally](#run-locally) · [AI log](AI_LOG.md)
+[**Live demo**](https://sar-dashboard-ochre.vercel.app) · [Data quality](https://sar-dashboard-ochre.vercel.app/quality) · [Enquiries](https://sar-dashboard-ochre.vercel.app/enquiries) · [Architecture](docs/ARCHITECTURE.md) · [AI log](AI_LOG.md)
 
+[![CI](https://github.com/prajaktashidore01/sar-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/prajaktashidore01/sar-dashboard/actions/workflows/ci.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-15-black) ![React](https://img.shields.io/badge/React-19-149eca) ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-3ecf8e)
 
-Built by Prajakta Shidore for the SAR Group AI Product Engineer Intern take-home
+Built by Prajakta Shidore · SAR Group AI Product Engineer Intern take-home
 
-| **1,530** rows checked | **30** duplicates removed | **9** likely 10× typos caught | **₹4.70 Cr** overdue surfaced |
+| ₹35.51 Cr | ₹5.42 Cr | ₹4.70 Cr | 45 |
 |:-:|:-:|:-:|:-:|
+| cleaned revenue | gross profit | unpaid over 60 days | unclear dates flagged, not hidden |
 
 </div>
 
-![Dashboard](docs/dashboard.png)
+![Dashboard with summary, KPIs, trend and zone comparison](docs/dashboard.png)
 
-## Try it in 60 seconds
-1. **Read the summary** at the top of the dashboard: weakest zone and branch, and money stuck over 60 days.
-2. **Filter** by zone or month, then download the exceptions list.
-3. **Check the numbers** on Data quality: each cleaning step, before and after.
-4. **Log an enquiry** after signing in.
+## Contents
+[Try it](#try-it) · [What the data says](#what-the-data-says) · [Features](#features) · [Screens](#screens) · [Architecture](#architecture) · [Data quality](#data-quality) · [Security](#login-and-security) · [Evidence](#evidence-for-each-requirement) · [Run locally](#run-locally) · [Limitations](#limitations-and-next-week)
 
-| Test login | |
+## Try it
+| Demo login | |
 |---|---|
-| Email | demo.sar@example.com |
-| Password | SarDemo-Review-26 |
+| Email | `demo.sar@example.com` |
+| Password | `SarDemo-Review-26` |
 
-## The problem
-| In the branch spreadsheets | Risk in a review meeting | What this app does |
-|---|---|---|
-| Duplicate rows | Money counted twice | Keeps one copy |
-| USD and AED mixed with INR | Totals are meaningless | Converts to INR |
-| Amounts 10× too large | A job looks hugely profitable or loss-making | Corrects and flags for the branch |
-| Mixed date formats | Jobs land in the wrong month | Repairs what can be detected |
-| Names spelled several ways | One person ranked as many | Merges them |
+The dashboard and data quality report need no login. The demo account is shared, so everyone using it sees the same enquiries.
+
+## What the data says
+| Question | Answer |
+|---|---|
+| Which zone has the lowest margin? | North, 14.8% against 15.3% overall |
+| Which branch? | Jaipur, 13.9% |
+| How much money is stuck? | ₹4.70 Cr across 175 invoices unpaid over 60 days |
+| Whom to chase first? | Monarch Foods Pvt Ltd, ₹23.37 L overdue |
+| What else needs action? | 15 negative-margin jobs, 18 delivered jobs not invoiced |
 
 ## Features
 | Area | What you get |
 |---|---|
-| Headline KPIs | Revenue, gross profit, GP %, jobs, average days to payment |
+| Summary | Weakest zone and branch, and overdue money, in two sentences |
+| KPIs | Revenue, gross profit, GP %, jobs, average days to payment, all in INR |
 | Filters | Month, zone, branch, salesperson, mode, direction |
-| Comparisons | Zones, branches and salespeople, each against the overall margin |
-| Trend | Month on month revenue, GP and GP % |
-| Action lists | Customers to chase first; negative margin, unpaid over 60 days, delivered but not invoiced; CSV download |
-| Enquiry tracker | Add, edit, delete; New → Quoted → Won or Lost; overdue and due today |
-| Login | Each salesperson sees only their own enquiries, enforced by the database |
-| REST API | `GET /api/summary?zone=West&month=2026-11` |
+| Comparisons | Zones, branches and salespeople against the overall margin; month on month trend |
+| Action lists | Customers to chase, exception jobs, CSV export |
+| Data quality | Every issue with example rows, a before and after bridge, live reconciliation checks |
+| Enquiry tracker | Add, edit, delete, New → Quoted → Won or Lost, overdue and due today |
+| Login | Each salesperson sees only their own enquiries |
+| API | `/api/summary` with filters, `/api/health` |
+| Quality | 10 automated tests and a build on every push |
+
+## Screens
+| Customers to chase and exceptions | Data quality report |
+|:-:|:-:|
+| ![Overdue customers and jobs needing attention](docs/exceptions.png) | ![Before and after bridge and checks](docs/quality.png) |
 
 ## Architecture
 ```mermaid
 flowchart LR
-  CSV[(shipments.csv)] --> C[clean.js<br/>cleaning rules] --> A[analytics.js<br/>KPIs and exceptions]
-  A --> D[Dashboard]
-  A --> API[REST API]
-  C --> Q[Data quality report]
-  U((Salesperson)) --> E[Enquiry tracker] --> S[Supabase Auth] --> DB[(Postgres with<br/>row-level security)]
+  CSV[("shipments.csv")] --> CLEAN["clean.js<br/>cleaning rules"]
+  CLEAN --> AN["analytics.js<br/>KPIs, exceptions, checks"]
+  AN --> DASH["Dashboard"]
+  AN --> QUAL["Data quality"]
+  AN --> API["REST API"]
+  USER(["Salesperson"]) --> ENQ["Enquiry tracker"]
+  ENQ --> AUTH["Supabase Auth"]
+  ENQ --> DB[("Postgres with<br/>row-level security")]
 ```
 
-### How the numbers are cleaned
+One set of rules feeds the dashboard, the report and the API, so they cannot disagree. More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Data quality
 ```mermaid
 flowchart LR
-  R["Raw sheet<br/>₹34.30 Cr"] --> B["Remove duplicates<br/>₹33.53 Cr"] --> F["Convert currency<br/>₹36.55 Cr"] --> X["Drop cancelled<br/>₹36.31 Cr"] --> T["Fix 10× typos<br/>₹35.51 Cr"]
+  A["Raw sheet<br/>₹34.30 Cr"] --> B["Duplicates removed<br/>₹33.53 Cr"]
+  B --> C["Currency converted<br/>₹36.55 Cr"]
+  C --> D["Cancelled removed<br/>₹36.31 Cr"]
+  D --> E["10× typos fixed<br/>₹35.51 Cr"]
 ```
 
 | | Revenue | Gross profit |
 |---|--:|--:|
 | Raw sheet, summed as typed | ₹34.30 Cr | ₹4.86 Cr |
-| Cleaned | ₹35.51 Cr | ₹5.42 Cr |
+| After cleaning | ₹35.51 Cr | ₹5.42 Cr |
 
-### How enquiries stay private
-```mermaid
-sequenceDiagram
-  participant P as Salesperson
-  participant App
-  participant DB as Supabase
-  P->>App: Sign in
-  App->>DB: Email and password
-  DB-->>App: Session token
-  App->>DB: Read enquiries with token
-  DB-->>App: Only rows where owner_id = this user
-```
-
-## Data quality report
-![Data quality](docs/quality.png)
-
-| Issue (rows after de-duplication) | Rows | Handling | Back to branch? |
+| Issue | Rows | Handling | Send to branch |
 |---|--:|---|---|
 | Exact duplicates | 30 | Excluded | Yes |
-| Booking date in month/day order | 57 | Fixed where detectable | Yes |
-| Invoice dated before booking | 7 | Flagged | Yes |
-| Salesperson spelling variants | 34 | Fixed | Yes |
-| Pune under North zone | 6 | Moved to West | Yes |
-| Revenue about 10× cost | 4 | Divided by 10 | Yes, urgent |
-| Cost about 10× revenue | 5 | Divided by 10 | Yes, urgent |
-| USD or AED amounts | 120 | Converted | Ask for rate |
+| Month/day booking dates | 57 | Fixed where detectable | Yes |
+| Ambiguous booking dates | 45 | Read as day/month, flagged | Confirm the date |
+| Invoice before booking | 7 | Flagged | Yes |
+| Salesperson spelling variants | 34 | Merged | Yes |
+| Pune under North | 6 | Moved to West | Yes |
+| Revenue about 10× cost | 4 | Divided by 10 | Urgent |
+| Cost about 10× revenue | 5 | Divided by 10 | Urgent |
+| USD or AED amounts | 120 | Converted | Ask for the rate |
 | Cancelled, zero value | 105 | Excluded | No |
 | Cancelled with value | 10 | Excluded | Yes |
 | Delivered, not invoiced | 18 | Listed as exception | Yes |
 
-Also open: customers appear under several salespeople, although the brief says each has an owner. Example rows for each issue are on the app's Data quality page.
+**Business risks**
+- All 80 customers appear under several salespeople, so rankings show who is named on a job, not who owns the account.
+- Of the ambiguous dates, 41 are live jobs: up to about ₹94.45 lakh of revenue could belong to a different month. Overall totals do not change.
 
-## Key decisions and trade-offs
+Example rows for each issue are on the [Data quality page](https://sar-dashboard-ochre.vercel.app/quality).
+
+## Login and security
+```mermaid
+sequenceDiagram
+  participant S as Salesperson
+  participant A as App
+  participant D as Supabase
+  S->>A: Sign in
+  A->>D: Email and password
+  D-->>A: Session token
+  A->>D: Read enquiries with token
+  D-->>A: Only rows where owner_id matches the user
+```
+
+- The database enforces ownership with row-level security, so it does not depend on the screen.
+- The dashboard and API are open for review. In production they need login and zone-based access.
+- Email confirmation is off for this demo.
+
+## Key decisions
 | Decision | Why | Trade-off |
 |---|---|---|
-| Fixed rates: USD ₹88, AED ₹23.96 | The file has no rates | Production needs invoice-date rates |
-| Divide 10× outliers by 10 | Brings them back to a normal margin | An inference until the branch confirms |
+| Fixed rates: USD ₹88, AED ₹23.96 | The file has no rates | Production needs invoice-date rates, keeping original and INR amounts |
+| Divide 10× outliers by 10 | Restores a normal margin | An inference until the branch confirms |
 | Age invoices as of 15 Dec 2026 | Latest date in the file | Not today's ageing |
-| Privacy rule in the database | The screen can be bypassed | Needs Supabase set up |
-| CSV read by the server | Simple and easy to check | No upload or live updates |
-
-## What broke, and what changed
-| Problem | Fix |
-|---|---|
-| The first date parser placed bookings from January to December in a three-month file | Added rules using the booking window and invoice date |
-| Zone comparison sat below a long exceptions list | Moved it up |
-
-## Checks
-- Revenue, GP and job count were recalculated separately in pandas and matched.
-- The production build passes.
+| CSV read by the server | Simple and easy to audit | No upload or live updates |
 
 ## Evidence for each requirement
-| Requirement | How to check it | Code |
+| Requirement | How to check | Code |
 |---|---|---|
-| Correct headline numbers | Data quality > Check the numbers; `npm test` | `lib/analytics.js` |
-| Cleaning rules | Data quality page | `lib/clean.js` |
-| Exceptions | Dashboard > Jobs that need attention | `lib/analytics.js` |
-| Private enquiries | Sign in with two accounts | `supabase/schema.sql` |
-| REST API | `/api/summary?zone=West`; a mistyped zone returns 400 | `app/api/summary/route.js` |
-| Health | `/api/health` | `app/api/health/route.js` |
-
-## Tests and CI
-`npm test` runs 10 tests covering the totals, cleaning rules, CSV export and API. GitHub Actions runs the tests and the build on every push.
-
-## Data risks to know
-- 45 booking dates can be read as day/month or month/day. Totals are unaffected, but for the 41 non-cancelled jobs, monthly revenue allocation may change by up to about ₹94.45 lakh.
-- All 80 customers appear under several salespeople, so salesperson rankings show who is named on a job, not who owns the account.
-- Exchange rates are fixed assumptions. Production should use invoice-date rates and store both the original and INR amounts for audit.
+| Correct numbers | Data quality → Check the numbers | [analytics.js](lib/analytics.js) |
+| Cleaning rules | `npm test` | [clean.js](lib/clean.js), [tests](test/core.test.js) |
+| Dashboard and exceptions | Live demo | [dashboard.jsx](app/dashboard.jsx) |
+| Enquiry tracker | Sign in and add one | [enquiries](app/enquiries/page.jsx) |
+| Private data | Use two separate accounts | [schema.sql](supabase/schema.sql) |
+| API validation | `/api/summary?zone=Wset` returns 400 | [route.js](app/api/summary/route.js) |
 
 ## Run locally
 ```bash
 npm install
-npm run dev     # http://localhost:3000
+npm test
+npm run dev   # http://localhost:3000
 ```
-For login: run `supabase/schema.sql` in a Supabase project, then copy `.env.example` to `.env.local` and add the project URL and publishable key. Without them the tracker runs in demo mode.
+For login, run `supabase/schema.sql` and then `supabase/002_limits.sql` in a Supabase project, and copy `.env.example` to `.env.local` with the project URL and publishable key. Without them the tracker runs in demo mode.
 
 ## Project structure
 ```
-app/        pages and API route
-lib/        cleaning rules, calculations, Supabase client
+app/        pages and API routes
+lib/        cleaning rules and calculations
 data/       shipments.csv
-supabase/   table and row-level security policy
+supabase/   table, security policy, input limits
+test/       automated tests
+docs/       architecture and screenshots
 ```
 
 ## Limitations and next week
-- The dashboard and API are open for review. Production needs login and zone-based access.
-- Email confirmation is off for this demo, and anyone can create an account.
-- Next: CSV upload with validation into Postgres, a branch issue queue, invoice-date rates, zonal-head roles and week-on-week trends.
-
-## Known data limits
-- 45 booking dates can be read two ways. They are read as day/month and flagged on the Data quality page.
-- The demo login is shared, so everyone using it sees the same enquiries. Separate accounts cannot see each other's.
+- CSV upload with validation into Postgres
+- A branch queue to confirm or correct flagged rows
+- Invoice-date exchange rates
+- Zonal-head roles and invite-only accounts
+- Week-on-week trends for the weekly meeting
