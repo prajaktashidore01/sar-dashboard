@@ -25,8 +25,8 @@ Built by Prajakta Shidore for the SAR Group AI Product Engineer Intern take-home
 
 | Test login | |
 |---|---|
-| Email | YOUR-TEST-EMAIL |
-| Password | YOUR-TEST-PASSWORD |
+| Email | demo.sar@example.com |
+| Password | SarDemo-Review-26 |
 
 ## The problem
 | In the branch spreadsheets | Risk in a review meeting | What this app does |
