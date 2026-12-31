@@ -268,10 +268,6 @@ export default function Dashboard({ rows }) {
         Cancelled jobs excluded. Month is booking month; some booking dates are ambiguous (see Data quality).
         Ageing as of {ASOF}. USD ₹{RATES.USD}, AED ₹{RATES.AED}.
       </p>
-      <Trends
-        rows={shown}
-        period={filters.month ? rows.filter((r) => value(r, 'month') === filters.month) : rows}
-      />
       <div className="row">
         <label>
           Rank comparisons by
@@ -286,6 +282,10 @@ export default function Dashboard({ rows }) {
       <Collections rows={shown} chase={chase} />
       <Exceptions rows={shown} kind={kind} onKind={setKind} />
       <Comparison rows={shown} groupKey="salesperson" heading="Salesperson ranking" sort={sort} />
+      <Trends
+        rows={shown}
+        period={filters.month ? rows.filter((r) => value(r, 'month') === filters.month) : rows}
+      />
     </>
   );
 }

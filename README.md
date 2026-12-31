@@ -17,7 +17,7 @@ Built by Prajakta Shidore · SAR Group AI Product Engineer Intern take-home
 
 </div>
 
-![Dashboard with summary, KPIs, outstanding amount and week on week trend](docs/dashboard.png)
+![Dashboard with summary, KPIs, outstanding amount and zone comparison](docs/dashboard.png)
 
 ## Contents
 [Try it](#try-it) · [What the data says](#what-the-data-says) · [Features](#features) · [Screens](#screens) · [Tech stack](#tech-stack) · [Architecture](#architecture) · [Data quality](#data-quality) · [Security](#login-and-security) · [Evidence](#evidence-for-each-requirement) · [Run locally](#run-locally) · [Limitations](#limitations-and-next-week)
@@ -139,6 +139,8 @@ flowchart LR
 | Cancelled with value | 10 | Excluded | Yes |
 | Delivered, not invoiced | 18 | Listed as exception | Yes |
 
+Also checked, with no problems found: stray leading or trailing spaces, port codes against Air or Sea, Import or Export against the route, one zone per branch apart from Pune, and customer name spellings.
+
 **Business risks**
 - All 80 customers appear under several salespeople, so rankings show who is named on a job, not who owns the account.
 - Of the ambiguous dates, 41 are live jobs: up to about ₹94.45 lakh of revenue could belong to a different month. Overall totals do not change.
@@ -161,6 +163,7 @@ sequenceDiagram
 - The database enforces ownership with row-level security, so it does not depend on the screen.
 - The dashboard and API are open for review. In production they need login and zone-based access.
 - Email confirmation is off for this demo.
+- For production I would keep Supabase Postgres with row-level security for enquiries, turn email confirmation on and make accounts invite-only.
 
 ## Key decisions
 | Decision | Why | Trade-off |
