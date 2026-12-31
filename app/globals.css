@@ -8,3 +8,9 @@ nav a{color:inherit;margin-right:18px}select,input,button{font:inherit;color:inh
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));background:var(--card);border-top:3px solid var(--ink)}.kpis div{padding:10px 12px}.kpis b{display:block;font-size:24px}
 .mute{color:var(--mute)}.bad{color:var(--bad)}.scroll{overflow:auto;max-height:400px;background:var(--card)}table{width:100%;border-collapse:collapse;white-space:nowrap}
 th,td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:left}th{position:sticky;top:0;background:var(--card);color:var(--mute);font-weight:500}
+
+nav a{display:inline-block;text-decoration:none;padding:4px 0}
+nav a:hover{border-bottom:3px solid var(--accent)}
+tbody tr:hover{background:var(--bg)}
+h2{border-bottom:1px solid var(--line);padding-bottom:4px}
+.kpis,.scroll{border-radius:6px}
