@@ -1,0 +1,3 @@
+{"name":"sar-dashboard","private":true,"type":"module",
+"scripts":{"dev":"next dev","build":"next build","start":"next start"},
+"dependencies":{"next":"^15.5.9","react":"^19.2.3","react-dom":"^19.2.3","@supabase/supabase-js":"^2.58.0"}}

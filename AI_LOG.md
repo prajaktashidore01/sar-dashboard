@@ -14,3 +14,9 @@ The shared sheet link returned only its title, so Claude asked for the CSV rathe
 
 ## Checks
 Total revenue, GP and job count were recalculated separately in pandas and matched. A headless browser test covered a zone filter, adding an overdue enquiry, reload, and phone width.
+
+## Next.js version
+Prompt: "make it best and give everything in one go. use techstacks sar logistics prefer..."
+Claude moved the app to Next.js and Supabase. Its first write failed because the shell did not create the folders. It could not install packages, so it tested calculations and page rendering with stand-ins, not a real Next.js build or Supabase project.
+
+I then ran the app with a real Supabase project, tested two accounts and ran the production build.
