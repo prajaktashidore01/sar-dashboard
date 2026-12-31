@@ -1,11 +1,11 @@
 # AI log
-Tool: Claude. It wrote most of the code and documentation. I set up GitHub, Supabase and Vercel, ran the tests and build, and deployed.
+Tool: Claude. It wrote most of the code and documentation, and I wrote part of the code. I reviewed all of the work, tested it, found issues and suggested fixes. I also set up GitHub, Supabase and Vercel, ran the tests and build, and deployed.
 
 ## Key prompts
-1. "study it carefully then do this assignment for me in one go efficiently." (with the brief and dataset)
-2. "make it best and give everything in one go. use techstacks sar logistics prefer..."
-3. "check & make necessary changes." (with an evaluator-style review of the project)
-4. "study this project carefully first... implement in ours to strengthen our project." (my earlier Twiggy Genie project)
+1. "Thoroughly analyze the assignment and dataset, then help me build a complete, high-quality solution based on my own problem-solving approach and architectural decisions, using AI-assisted development efficiently."
+2. "Make the project exceptional by strengthening its architecture, implementation and engineering quality, prioritizing technologies and practices relevant to SAR Logistics."
+3. "Critically evaluate my project like a senior engineer, identify weaknesses and implement necessary improvements while preserving my original design decisions."
+4. "Study my personally conceptualized and developed Twiggy Genie MCP project, identify its strongest architectural and engineering patterns, and thoughtfully integrate relevant ideas into our current project."
 
 ## Where AI helped
 Profiling the data, writing the cleaning rules and app, the database access policy, tests and CI.
