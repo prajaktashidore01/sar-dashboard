@@ -18,3 +18,4 @@ Profiling the data, writing the cleaning rules and app, the database access poli
 | Zone comparison sat below a long exceptions list | Browser screenshot | Moved it up |
 | The first Next.js file write failed because folders were not created | The command output | Created the folders and rewrote the files |
 | CSV export did not escape commas or quotes | Evaluator-style review | Proper escaping, covered by a test |
+5. Claude reviewed the project, then added invoice ageing, a fuller chase list, a week on week view, tie wording for close margins, tests, and code formatting.

@@ -33,7 +33,7 @@ The dashboard and data quality report need no login. The demo account is shared,
 ## What the data says
 | Question | Answer |
 |---|---|
-| Which zone has the lowest margin? | North, 14.8% against 15.3% overall |
+| Which zones have the lowest margin? | North (14.8%) and West (14.9%), practically tied, against 15.3% overall |
 | Which branch? | Jaipur, 13.9% |
 | How much money is stuck? | ₹4.70 Cr across 175 invoices unpaid over 60 days |
 | Whom to chase first? | Monarch Foods Pvt Ltd, ₹23.37 L overdue |
@@ -42,16 +42,18 @@ The dashboard and data quality report need no login. The demo account is shared,
 ## Features
 | Area | What you get |
 |---|---|
-| Summary | Weakest zone and branch, and overdue money, in two sentences |
+| Summary | Weakest zones and branches, and overdue money, in two sentences |
+| Collections | Total outstanding, invoice age buckets, chase list with owner of the oldest invoice |
+| Trends | Week on week and month on month |
 | KPIs | Revenue, gross profit, GP %, jobs, average days to payment, all in INR |
 | Filters | Month, zone, branch, salesperson, mode, direction |
-| Comparisons | Zones, branches and salespeople against the overall margin; month on month trend |
+| Comparisons | Zones, branches and salespeople against the overall margin; trend |
 | Action lists | Customers to chase, exception jobs, CSV export |
 | Data quality | Every issue with example rows, a before and after bridge, live reconciliation checks |
 | Enquiry tracker | Add, edit, delete, New → Quoted → Won or Lost, overdue and due today |
 | Login | Each salesperson sees only their own enquiries |
 | API | `/api/summary` with filters, `/api/health` |
-| Quality | 10 automated tests and a build on every push |
+| Quality | 14 automated tests and a build on every push |
 
 ## Screens
 | Customers to chase and exceptions | Data quality report |
@@ -166,4 +168,3 @@ docs/       architecture and screenshots
 - A branch queue to confirm or correct flagged rows
 - Invoice-date exchange rates
 - Zonal-head roles and invite-only accounts
-- Week-on-week trends for the weekly meeting
