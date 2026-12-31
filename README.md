@@ -11,16 +11,16 @@
 
 Built by Prajakta Shidore · SAR Group AI Product Engineer Intern take-home
 
-| ₹35.51 Cr | ₹5.42 Cr | ₹4.70 Cr | 45 |
-|:-:|:-:|:-:|:-:|
-| cleaned revenue | gross profit | unpaid over 60 days | unclear dates flagged, not hidden |
+| ₹35.51 Cr | ₹5.42 Cr | ₹20.85 Cr | ₹4.70 Cr | 45 |
+|:-:|:-:|:-:|:-:|:-:|
+| cleaned revenue | gross profit | invoiced, not yet paid | of which over 60 days | unclear dates flagged, not hidden |
 
 </div>
 
 ![Dashboard with summary, KPIs, outstanding amount and week on week trend](docs/dashboard.png)
 
 ## Contents
-[Try it](#try-it) · [What the data says](#what-the-data-says) · [Features](#features) · [Screens](#screens) · [Architecture](#architecture) · [Data quality](#data-quality) · [Security](#login-and-security) · [Evidence](#evidence-for-each-requirement) · [Run locally](#run-locally) · [Limitations](#limitations-and-next-week)
+[Try it](#try-it) · [What the data says](#what-the-data-says) · [Features](#features) · [Screens](#screens) · [Tech stack](#tech-stack) · [Architecture](#architecture) · [Data quality](#data-quality) · [Security](#login-and-security) · [Evidence](#evidence-for-each-requirement) · [Run locally](#run-locally) · [Limitations](#limitations-and-next-week)
 
 ## Try it
 | Demo login | |
@@ -34,10 +34,16 @@ The dashboard and data quality report need no login. The demo account is shared,
 | Question | Answer |
 |---|---|
 | Which zones have the lowest margin? | North (14.8%) and West (14.9%), practically tied, against 15.3% overall |
-| Which branch? | Jaipur, 13.9% |
-| How much money is stuck? | ₹4.70 Cr across 175 invoices unpaid over 60 days |
+| Which branches? | Jaipur (13.9%) and Ahmedabad (14.3%) |
+| How much money is stuck? | ₹20.85 Cr across 800 unpaid invoices; ₹4.70 Cr of it (175 invoices) is over 60 days |
 | Whom to chase first? | Monarch Foods Pvt Ltd, ₹23.37 L overdue |
 | What else needs action? | 15 negative-margin jobs, 18 delivered jobs not invoiced |
+
+| Days since invoice (as of 15 Dec 2026) | Unpaid invoices | Amount |
+|---|--:|--:|
+| 0 to 30 | 353 | ₹9.00 Cr |
+| 31 to 60 | 272 | ₹7.15 Cr |
+| Over 60 | 175 | ₹4.70 Cr |
 
 ## Features
 | Area | What you get |
@@ -47,18 +53,31 @@ The dashboard and data quality report need no login. The demo account is shared,
 | Trends | Week on week and month on month |
 | KPIs | Revenue, gross profit, GP %, jobs, average days to payment, all in INR |
 | Filters | Month, zone, branch, salesperson, mode, direction |
-| Comparisons | Zones, branches and salespeople against the overall margin; trend |
+| Comparisons | Zones, branches and salespeople against the overall margin |
 | Action lists | Customers to chase, exception jobs, CSV export |
 | Data quality | Every issue with example rows, a before and after bridge, live reconciliation checks |
 | Enquiry tracker | Add, edit, delete, New → Quoted → Won or Lost, overdue and due today |
 | Login | Each salesperson sees only their own enquiries |
 | API | `/api/summary` with filters, `/api/health` |
-| Quality | 14 automated tests and a build on every push |
+| Quality | 14 automated tests and a build on every push to `main` and every pull request |
 
 ## Screens
 | Invoice ageing, customers to chase and exceptions | Data quality report |
 |:-:|:-:|
 | ![Invoice ageing, overdue customers and jobs needing attention](docs/exceptions.png) | ![Before and after bridge and checks](docs/quality.png) |
+
+### Enquiry tracker
+![Enquiry tracker with an overdue and a due-today follow-up](docs/enquiries.png)
+
+Local demo mode with made-up enquiries. The live site asks you to sign in first.
+
+## Tech stack
+| Layer | Used |
+|---|---|
+| App | Next.js 15, React 19 |
+| Login and database | Supabase Auth, Postgres with row-level security |
+| Tests and CI | Node test runner, GitHub Actions |
+| Hosting | Vercel |
 
 ## Architecture
 ```mermaid
@@ -74,6 +93,22 @@ flowchart LR
 ```
 
 One set of rules feeds the dashboard, the report and the API, so they cannot disagree. More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### API example
+`GET /api/summary?zone=North` returns:
+
+```json
+{
+  "filters": {
+    "zone": "North"
+  },
+  "jobs": 343,
+  "rev": 87877481.55919999,
+  "gp": 12995268.426800003,
+  "gpPct": 14.787939067240503,
+  "payDays": 42.56190476190476
+}
+```
 
 ## Data quality
 ```mermaid
@@ -146,6 +181,8 @@ sequenceDiagram
 | API validation | `/api/summary?zone=Wset` returns 400 | [route.js](app/api/summary/route.js) |
 
 ## Run locally
+Use Node 22, the version CI runs.
+
 ```bash
 npm install
 npm test
