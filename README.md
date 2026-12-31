@@ -140,3 +140,7 @@ supabase/   table and row-level security policy
 - The dashboard and API are open for review. Production needs login and zone-based access.
 - Email confirmation is off for this demo, and anyone can create an account.
 - Next: CSV upload with validation into Postgres, a branch issue queue, invoice-date rates, zonal-head roles and automated tests.
+
+## Known data limits
+- 45 booking dates can be read two ways. They are read as day/month and flagged on the Data quality page.
+- The demo login is shared, so everyone using it sees the same enquiries. Separate accounts cannot see each other's.

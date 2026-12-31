@@ -18,7 +18,7 @@ export default function Dashboard({rows}){
  {a.length>0&&<div className="brief"><p>Lowest margin zone: <b>{z?.name}</b> at {num(z?.gpPct,'%')}. Lowest margin branch: <b>{b?.name}</b> at {num(b?.gpPct,'%')}. Overall: {num(s.gpPct,'%')}.</p>
  <p><b className="bad">{inr(stats(late).rev)}</b> is unpaid for over 60 days{chase[0]&&<>; the largest share by customer is <b>{chase[0].name}</b> ({inr(chase[0].rev)})</>}.</p></div>}
  <div className="kpis">{[['Revenue',inr(s.rev)],['Gross profit',inr(s.gp)],['GP %',num(s.gpPct,'%')],['Jobs',s.jobs],['Avg days to payment',num(s.payDays)]].map(([k,v])=><div key={k}><span className="mute">{k}</span><b>{v}</b></div>)}</div>
- <p className="mute">Cancelled jobs excluded. Month is booking month. Payment days cover paid invoices only. Ageing as of {ASOF}. USD ₹{RATES.USD}, AED ₹{RATES.AED}.</p>
+ <p className="mute">Cancelled jobs excluded. Month is booking month; some booking dates are ambiguous (see Data quality). Payment days cover paid invoices only. Ageing as of {ASOF}. USD ₹{RATES.USD}, AED ₹{RATES.AED}.</p>
  <h2>Month on month</h2><Table head={['Month','Revenue','Gross profit','GP %','Jobs']} rows={group(a,'month').sort((x,y)=>x.name.localeCompare(y.name)).map(g=>[g.name,inr(g.rev),inr(g.gp),num(g.gpPct,'%'),g.jobs])}/>
  <div className="row"><label>Rank comparisons by<select value={sort} onChange={e=>setSort(e.target.value)}><option value="rev">Revenue</option><option value="gp">Gross profit</option></select></label></div>
  {compare('zone','Zones')}{compare('branch','Branches')}

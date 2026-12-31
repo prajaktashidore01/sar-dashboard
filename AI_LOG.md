@@ -20,3 +20,6 @@ Prompt: "make it best and give everything in one go. use techstacks sar logistic
 Claude moved the app to Next.js and Supabase. Its first write failed because the shell did not create the folders. It could not install packages, so it tested calculations and page rendering with stand-ins, not a real Next.js build or Supabase project.
 
 I then ran the app with a real Supabase project, tested two accounts and ran the production build.
+
+## Mistake found in review
+The AI's first cleaning rules silently chose a reading for dates that could be day/month or month/day. An AI-style evaluator review raised it; the dates are now flagged.
