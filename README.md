@@ -17,7 +17,7 @@ Built by Prajakta Shidore · SAR Group AI Product Engineer Intern take-home
 
 </div>
 
-![Dashboard with summary, KPIs, trend and zone comparison](docs/dashboard.png)
+![Dashboard with summary, KPIs, outstanding amount and week on week trend](docs/dashboard.png)
 
 ## Contents
 [Try it](#try-it) · [What the data says](#what-the-data-says) · [Features](#features) · [Screens](#screens) · [Architecture](#architecture) · [Data quality](#data-quality) · [Security](#login-and-security) · [Evidence](#evidence-for-each-requirement) · [Run locally](#run-locally) · [Limitations](#limitations-and-next-week)
@@ -56,9 +56,9 @@ The dashboard and data quality report need no login. The demo account is shared,
 | Quality | 14 automated tests and a build on every push |
 
 ## Screens
-| Customers to chase and exceptions | Data quality report |
+| Invoice ageing, customers to chase and exceptions | Data quality report |
 |:-:|:-:|
-| ![Overdue customers and jobs needing attention](docs/exceptions.png) | ![Before and after bridge and checks](docs/quality.png) |
+| ![Invoice ageing, overdue customers and jobs needing attention](docs/exceptions.png) | ![Before and after bridge and checks](docs/quality.png) |
 
 ## Architecture
 ```mermaid
