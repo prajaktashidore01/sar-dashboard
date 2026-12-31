@@ -44,11 +44,11 @@ function Filters({ rows, filters, onChange, onClear }) {
   );
 }
 
-function Weakest({ label, groups }) {
+function Weakest({ one, many, groups }) {
   if (!groups.length) return null;
   return (
     <>
-      Lowest margin {label}: <b>{groups.map((g) => g.name).join(' and ')}</b> at{' '}
+      Lowest margin {groups.length > 1 ? many : one}: <b>{groups.map((g) => g.name).join(' and ')}</b> at{' '}
       {groups.map((g) => num(g.gpPct, '%')).join(' and ')}.{' '}
     </>
   );
@@ -59,8 +59,8 @@ function Summary({ rows, chase }) {
   return (
     <div className="brief">
       <p>
-        <Weakest label="zone" groups={weakest(rows, 'zone')} />
-        <Weakest label="branch" groups={weakest(rows, 'branch')} />
+        <Weakest one="zone" many="zones" groups={weakest(rows, 'zone')} />
+        <Weakest one="branch" many="branches" groups={weakest(rows, 'branch')} />
         Overall: {num(stats(rows).gpPct, '%')}.
       </p>
       <p>

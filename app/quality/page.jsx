@@ -117,21 +117,21 @@ export default function Quality() {
                     revenue, could belong to a different month. Overall totals are unaffected, but monthly
                     revenue allocation may change by up to that amount.
                   </p>
-                  <h2>
-                    Customer ownership is unclear: {shared.length} of {owners.length} customers
-                  </h2>
-                  <p>
-                    These customers appear under more than one salesperson (spelling variants already merged),
-                    although the brief calls the salesperson the owner. Recorded names are kept. So the
-                    salesperson ranking credits who is named on each job, not who is accountable for the
-                    account. <b>Send to branch:</b> yes, agree one owner per customer.
-                  </p>
-                  <Table head={['Customer', 'Different salespeople']} rows={shared.slice(0, 5)} />
                 </>
               )}
             </section>
           );
         })}
+      <h2>
+        Customer ownership is unclear: {shared.length} of {owners.length} customers
+      </h2>
+      <p>
+        These customers appear under more than one salesperson (spelling variants already merged), although
+        the brief calls the salesperson the owner. Recorded names are kept. So the salesperson ranking credits
+        who is named on each job, not who is accountable for the account. <b>Send to branch:</b> yes, agree
+        one owner per customer.
+      </p>
+      <Table head={['Customer', 'Different salespeople']} rows={shared.slice(0, 5)} />
       <h2>Payment days denominator</h2>
       <p>
         Average days to payment uses only the {paid} paid invoices. Unpaid invoices are not in the average, so
