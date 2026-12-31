@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # 🚚 SAR Weekly Review
 
@@ -157,7 +157,7 @@ supabase/   table and row-level security policy
 ## Limitations and next week
 - The dashboard and API are open for review. Production needs login and zone-based access.
 - Email confirmation is off for this demo, and anyone can create an account.
-- Next: CSV upload with validation into Postgres, a branch issue queue, invoice-date rates, zonal-head roles and automated tests.
+- Next: CSV upload with validation into Postgres, a branch issue queue, invoice-date rates, zonal-head roles and week-on-week trends.
 
 ## Known data limits
 - 45 booking dates can be read two ways. They are read as day/month and flagged on the Data quality page.
