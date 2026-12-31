@@ -1,10 +1,10 @@
-<div align="center">
+﻿<div align="center">
 
 # 🚚 SAR Weekly Review
 
 **Sales and operations numbers a zonal head can trust, plus an enquiry tracker for the sales team**
 
-[**Live demo**](YOUR-VERCEL-URL) · [Data quality report](YOUR-VERCEL-URL/quality) · [Architecture](#architecture) · [Set up locally](#run-locally) · [AI log](AI_LOG.md)
+[**Live demo**](https://sar-dashboard-ochre.vercel.app) · [Data quality report](https://sar-dashboard-ochre.vercel.app/quality) · [Architecture](#architecture) · [Set up locally](#run-locally) · [AI log](AI_LOG.md)
 
 ![Next.js](https://img.shields.io/badge/Next.js-15-black) ![React](https://img.shields.io/badge/React-19-149eca) ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-3ecf8e)
 
